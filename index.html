@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Something Special 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at center, #100022, #000);
+  color: #fff;
+  overflow: hidden;
+  height: 100vh;
+  text-align: center;
+  transition: background 1s ease;
+}
+
+.container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0 15px;
+}
+
+.hidden { display: none; }
+
+.panda, .bear {
+  font-size: clamp(60px, 15vw, 100px);
+  animation: bounce 1.5s infinite;
+}
+
+.text {
+  font-size: clamp(16px, 5vw, 22px);
+  color: #ff8bf3;
+  margin-top: 10px;
+}
+
+.dots span {
+  height: 8px;
+  width: 8px;
+  background-color: #ff4be0;
+  border-radius: 50%;
+  display: inline-block;
+  margin: 3px;
+  animation: blink 1.4s infinite both;
+}
+
+.dots span:nth-child(2) { animation-delay: 0.2s; }
+.dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes blink {
+  0%,80%,100% { opacity: 0; }
+  40% { opacity: 1; }
+}
+
+/* Buttons */
+button {
+  padding: 14px 35px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  margin-top: 20px;
+}
+
+/* Page 2 */
+.page2 {
+  display: none;
+  background: #f7e1d7;
+  height: 100vh;
+  color: #333;
+}
+
+.page2 input {
+  padding: 12px;
+  font-size: 18px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  width: 80%;
+  max-width: 300px;
+}
+
+/* Page 3 */
+.page3 {
+  display: none;
+  background: #f7e1d7;
+  height: 100vh;
+  overflow-y: auto;
+  padding-top: 80px;
+  color: #333;
+}
+
+.happy-birthday-message {
+  font-size: clamp(26px, 6vw, 34px);
+  color: #f08a5d;
+  margin-bottom: 20px;
+}
+
+.wish-box {
+  background: black;
+  color: white;
+  width: 85%;
+  margin: auto;
+  padding: 20px;
+  border-radius: 10px;
+  font-size: 18px;
+  text-align: left;
+}
+
+/* Page 4 */
+.page4 {
+  display: none;
+  background: #ffccd9;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.circle-container {
+  position: relative;
+  width: min(90vw, 400px);
+  height: min(90vw, 400px);
+  margin: 100px auto 0;
+  perspective: 1000px;
+}
+
+.circle {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: rotate 20s linear infinite;
+}
+
+.circle img {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 10px;
+  object-fit: cover;
+  top: 50%;
+  left: 50%;
+  transform-origin: center center;
+}
+
+.center-text {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: clamp(26px, 7vw, 40px);
+  font-weight: bold;
+  white-space: pre-line;
+}
+
+@keyframes rotate {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Intro -->
+<div class="container" id="intro">
+  <div class="panda">🐼</div>
+  <p class="text">Something special is coming for you beautiful...</p>
+  <div class="dots"><span></span><span></span><span></span></div>
+</div>
+
+<!-- Second Screen -->
+<div class="container hidden" id="second">
+  <div class="bear">🐻‍❄️</div>
+  <h2>I have something <span style="color:#ff8bf3;">special</span> for you...</h2>
+  <p>Something that you will like ✨</p>
+  <button onclick="showPage2()">💖 Tap to Begin</button>
+</div>
+
+<!-- Page 2 -->
+<div class="container page2" id="page2">
+  <input type="text" id="nameInput" placeholder="Enter your name" />
+  <br>
+  <button onclick="goToPage3()">OK</button>
+</div>
+
+<!-- Page 3 -->
+<div class="container page3" id="page3">
+  <div class="happy-birthday-message" id="greetingMessage">
+    Happy Birthday!
+  </div>
+
+  <div class="wish-box">
+    Happiest birthday to the most beautiful girl I know❤️❤️❤️.I wish you a long and healthy life.
+
+I never thought i could be so obsessed with someone,but ever since I met you,you spark a light on my heart✨. I'm so glad that you came into my life. You're truly special and i wish you all the happiness in the world🌟.I feel so lucky to have you as a part of my friend.I hope your day is filled with endless laughter and all the love you deserve✨.
+
+May this year bring peace for your heart, success for your dreams, and memories you’ll never forget. Keep being that kind, silly, and strong person everyone adores 💕.Never stop being you!!
+
+Once again happy birthday to this beautiful lady🎈.You truly deserve the best😍✨.
+  </div>
+
+  <button onclick="goToPage4()">Next</button>
+</div>
+
+<!-- Page 4 -->
+<div class="container page4" id="page4">
+  <div class="circle-container">
+    <div class="circle">
+      <img src="2c632127-90fa-4d5f-aaaf-64508c18bbac.jpeg" style="transform: rotateY(0deg) translateZ(200px);">
+      <img src="6c451a0e-ed9f-458c-a300-a5e5273bbf84.jpeg" style="transform: rotateY(45deg) translateZ(200px);">
+      <img src="250ec426-70ea-4ca9-b89b-9cd1265154a9.jpeg" style="transform: rotateY(90deg) translateZ(200px);">
+      <img src="0384b7d2-4155-4710-868f-7372bf0c1e9d.jpeg" style="transform: rotateY(135deg) translateZ(200px);">
+      <img src="448f7568-7faa-4aa0-8af3-a3e2560faedd.jpeg" style="transform: rotateY(180deg) translateZ(200px);">
+      <img src="a30875fc-16ac-4396-a163-1146dadefec8.jpeg" style="transform: rotateY(225deg) translateZ(200px);">
+      <img src="ae0f8101-8eec-475d-ba12-29c0619435d0.jpeg" style="transform: rotateY(270deg) translateZ(200px);">
+      <img src="dcfea560-4005-4726-82c7-8f193cfec45a.jpeg" style="transform: rotateY(315deg) translateZ(200px);">
+    </div>
+    <div class="center-text" id="finalGreeting"></div>
+  </div>
+</div>
+
+<script>
+let userName = "";
+
+// Intro → Second
+setTimeout(() => {
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("second").classList.remove("hidden");
+}, 4000);
+
+function showPage2() {
+  document.getElementById("second").classList.add("hidden");
+  document.getElementById("page2").style.display = "block";
+  document.body.style.background = "#f7e1d7";
+  document.body.style.color = "#333";
+}
+
+function goToPage3() {
+  const name = document.getElementById("nameInput").value.trim();
+  if (!name) {
+    alert("Please enter your name.");
+    return;
+  }
+
+  userName = name;
+  document.getElementById("page2").style.display = "none";
+  document.getElementById("page3").style.display = "block";
+  document.getElementById("greetingMessage").innerText =
+    "Happy Birthday, " + userName + "!";
+}
+
+function goToPage4() {
+  document.getElementById("page3").style.display = "none";
+  document.getElementById("page4").style.display = "block";
+  document.getElementById("finalGreeting").innerText =
+    "Happy Birthday\n" + userName + "!";
+}
+</script>
+
+</body>
+</html>
